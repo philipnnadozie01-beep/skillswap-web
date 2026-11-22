@@ -127,3 +127,45 @@ main .auth-section.cx-auth {
 @media (prefers-reduced-motion: reduce) {
   .cx-auth-orb, .cx-shake, .cx-auth-main .auth-form.cx-pop { animation: none !important; }
 }
+
+/* ============================================================
+   PANTALLA DE BIENVENIDA (tras crear la cuenta)
+   ============================================================ */
+.cx-welcome { position: fixed; inset: 0; z-index: 10010; display: grid; place-items: center; padding: 16px; overflow-y: auto;
+  background: radial-gradient(60% 50% at 50% 0%, color-mix(in srgb, var(--cx-accent, #3498db) 35%, transparent), transparent 70%), rgba(7,10,18,.88);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); opacity: 0; transition: opacity .5s ease; }
+.cx-welcome.cx-welcome-in { opacity: 1; }
+.cx-welcome-card { position: relative; overflow: hidden; width: min(520px, 100%); text-align: center; color: #fff;
+  padding: clamp(26px, 5vw, 44px); border-radius: 28px; border: 1px solid rgba(255,255,255,.18);
+  background: linear-gradient(160deg, rgba(20,30,52,.96), rgba(11,18,32,.98));
+  box-shadow: 0 40px 100px -30px rgba(0,0,0,.8), 0 0 80px -20px color-mix(in srgb, var(--cx-accent, #3498db) 60%, transparent);
+  transform: translateY(30px) scale(.96); transition: transform .7s var(--cx-ease, ease); }
+.cx-welcome-in .cx-welcome-card { transform: none; }
+.cx-welcome-kicker { margin: 0 0 6px; font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--cx-accent, #3498db) 70%, #fff); }
+.cx-welcome-card h2 { margin: 0 0 18px; font-size: clamp(1.4rem, 4vw, 1.9rem); letter-spacing: -.02em; line-height: 1.2; color: #fff; }
+.cx-welcome-name { background: linear-gradient(100deg, var(--cx-accent, #3498db), var(--cx-accent-2, #ff2d95)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cx-coin { display: inline-grid; place-items: center; width: 150px; height: 150px; margin: 0 auto 14px; border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #fff 0, var(--cx-accent, #3498db) 30%, #0e2236 80%);
+  box-shadow: 0 0 60px 6px color-mix(in srgb, var(--cx-accent, #3498db) 55%, transparent), inset -10px -12px 30px rgba(0,0,0,.4);
+  animation: cx-coin 3.6s ease-in-out infinite; align-content: center; }
+.cx-coin-num { font-size: 3.4rem; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; text-shadow: 0 4px 18px rgba(0,0,0,.35); }
+.cx-coin small { font-size: .7rem; font-weight: 700; letter-spacing: .04em; opacity: .92; margin-top: 4px; max-width: 100px; line-height: 1.2; }
+@keyframes cx-coin { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-8px) rotate(2deg); } }
+.cx-welcome-sub { margin: 0 0 20px; color: rgba(255,255,255,.8); line-height: 1.5; }
+.cx-steps { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 10px; text-align: left; }
+.cx-steps li { display: flex; gap: 14px; align-items: center; padding: 12px 14px; border-radius: 16px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); }
+.cx-steps li > span { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; font-weight: 800; font-size: .9rem;
+  background: linear-gradient(135deg, var(--cx-accent, #3498db), var(--cx-accent-2, #ff2d95)); }
+.cx-steps strong { display: block; font-size: .98rem; }
+.cx-steps small { display: block; color: rgba(255,255,255,.7); font-size: .82rem; line-height: 1.4; margin-top: 2px; }
+.cx-welcome-btn { display: block; padding: 15px 18px; border-radius: 14px; font-weight: 800; text-decoration: none; color: #fff;
+  background: linear-gradient(120deg, var(--cx-accent, #3498db), color-mix(in srgb, var(--cx-accent, #3498db) 55%, #1b2a41));
+  box-shadow: 0 14px 30px -12px color-mix(in srgb, var(--cx-accent, #3498db) 80%, transparent); transition: transform .25s var(--cx-ease, ease), filter .3s ease; }
+.cx-welcome-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+.cx-welcome-link { display: inline-block; margin-top: 14px; color: rgba(255,255,255,.8); font-size: .92rem; text-decoration: none; }
+.cx-welcome-link:hover { color: #fff; text-decoration: underline; }
+.cx-confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.cx-confetti i { position: absolute; top: -12px; width: 8px; height: 14px; border-radius: 2px; opacity: 0; animation: cx-fall 3s linear infinite; }
+@keyframes cx-fall { 0% { opacity: 0; translate: 0 0; } 10% { opacity: 1; } 100% { opacity: 0; translate: 24px 560px; } }
+@media (prefers-reduced-motion: reduce) { .cx-coin, .cx-confetti i { animation: none !important; } .cx-confetti { display: none; } }
