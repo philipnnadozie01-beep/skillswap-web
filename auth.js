@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // confeti sencillo (CSS), colores de la marca
     const caja = overlay.querySelector(".cx-confetti");
-    const colores = ["#3498db", "#ff2d95", "#ffffff", "#f5a623"];
+    const colores = ["#3498db", "#8fd3ff", "#ffffff", "#f5a623"];
     for (let i = 0; i < 26; i++) {
       const p = document.createElement("i");
       p.style.left = Math.random() * 100 + "%";
