@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="styles.css">
   <script data-goatcounter="https://skillswap-web.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <link rel="stylesheet" href="cinematic.css">
+  <link rel="stylesheet" href="explorar.css">
 </head>
 <body>
 
@@ -49,9 +50,25 @@
   </header>
 
   <main>
-    <section>
-      <h2 data-i18n="explore_title">Explora todas las habilidades</h2>
-      <p data-i18n="explore_text">Encuentra exactamente lo que quieres aprender.</p>
+    <section class="ex-hero">
+      <span class="ex-orb ex-orb-a" aria-hidden="true"></span>
+      <span class="ex-orb ex-orb-b" aria-hidden="true"></span>
+      <div class="ex-hero-in">
+        <p class="ex-kicker">Skillswap · Trueque de habilidades</p>
+        <h1 data-i18n="explore_title">Explora todas las habilidades</h1>
+        <p class="ex-lead" data-i18n="explore_text">Encuentra exactamente lo que quieres aprender.</p>
+        <form class="ex-search" id="ex-search-form" role="search" onsubmit="return false">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input type="search" id="ex-search" placeholder="Busca una habilidad: guitarra, inglés, Excel…" autocomplete="off" aria-label="Buscar habilidad">
+        </form>
+      </div>
+    </section>
+
+    <section class="ex-body">
+      <div class="ex-toolbar">
+        <div class="ex-chips" id="ex-chips" role="group" aria-label="Filtrar por categoría"></div>
+        <p class="ex-count" id="ex-count" aria-live="polite"></p>
+      </div>
 
       <div class="cards-container" id="cards-container">
         <div class="card card-suggest" id="suggest-card"><span class="card-icon">➕</span><span data-i18n="other_skills">¿Tienes otra habilidad? Cuéntanosla</span></div>
