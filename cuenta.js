@@ -99,4 +99,36 @@
       }).observe(msg, { childList: true, characterData: true, subtree: true });
     });
   });
+
+  /* 6. Panel izquierdo: contador de la moneda + luz y paralaje con el cursor */
+  safe(() => {
+    const aside = $('.cx-auth-aside'), num = $('.cx-coin-n');
+    if (!aside) return;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (num) {
+      if (reduce) { num.textContent = '10'; }
+      else {
+        num.textContent = '0';
+        const t0 = performance.now() + 600, dur = 1100;
+        const tick = (t) => {
+          const p = Math.min(Math.max((t - t0) / dur, 0), 1);
+          num.textContent = String(Math.round(10 * (1 - Math.pow(1 - p, 3))));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+    }
+    if (reduce || !matchMedia('(hover: hover)').matches) return;
+    aside.addEventListener('pointermove', (e) => {
+      const r = aside.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      aside.style.setProperty('--px', (x * 100).toFixed(1) + '%');
+      aside.style.setProperty('--py', (y * 100).toFixed(1) + '%');
+      aside.style.setProperty('--mx', (x - 0.5).toFixed(3));
+      aside.style.setProperty('--my', (y - 0.5).toFixed(3));
+    });
+    aside.addEventListener('pointerleave', () => {
+      aside.style.setProperty('--mx', 0); aside.style.setProperty('--my', 0);
+    });
+  });
 })();
