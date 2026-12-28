@@ -1,0 +1,43 @@
+/* ============================================================
+   SKILLSWAP · LENGUAJE DE MOVIMIENTO DE MARCA  (brand-motion.css)
+   Flechas entrelazadas, red de nodos, líneas que se conectan y brotes que crecen.
+   Se carga DESPUÉS de brand.css.
+   ============================================================ */
+
+/* ---------- 1. Marca animada en la pantalla de entrada ---------- */
+.bm-mark { width: 76px; height: 76px; display: block; margin: 0 auto 6px; overflow: visible; }
+.bm-mark .bm-disc { fill: var(--turquoise); transform-origin: 50% 50%; animation: bm-pop .7s var(--cx-ease, ease) both; }
+.bm-mark .bm-arrows { fill: var(--navy); transform-origin: 12px 12px; animation: bm-swap 1.6s .35s var(--cx-ease, ease) both; }
+.bm-mark .bm-orbit { fill: none; stroke: var(--yellow); stroke-width: .5; stroke-dasharray: 1.2 2.2; opacity: .8; transform-origin: 12px 12px; animation: bm-rot 6s linear infinite; }
+.bm-mark .bm-dot { fill: var(--yellow); transform-origin: 12px 12px; animation: bm-rot 3.2s linear infinite; }
+@keyframes bm-pop  { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes bm-swap { 0% { transform: rotate(-180deg); opacity: 0; } 60% { opacity: 1; } 100% { transform: rotate(0); } }
+@keyframes bm-rot  { to { transform: rotate(360deg); } }
+
+/* ---------- 2. Red de nodos animada (portada, Explorar, Mi perfil) ---------- */
+section#bm-host > canvas#bm-net, #bm-net {
+  position: absolute !important; inset: 0; width: 100%; height: 100%; z-index: 0 !important; pointer-events: none; opacity: .9;
+}
+
+/* ---------- 3. Separador de sección: línea que se conecta + brote que crece ---------- */
+.bm-divider { display: block; width: min(560px, 82%); margin: clamp(28px, 5vw, 56px) auto; color: var(--turquoise); }
+.bm-divider svg { display: block; width: 100%; height: 44px; overflow: visible; }
+.bm-divider .bm-line { stroke: currentColor; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s var(--cx-ease, ease); }
+.bm-divider .bm-node { fill: currentColor; transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform .6s var(--cx-ease, ease); transition-delay: var(--d, .6s); }
+.bm-divider .bm-node.y { fill: var(--yellow); }
+.bm-sprout path { stroke: var(--teal-ink); stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s var(--cx-ease, ease); transition-delay: var(--d, 0s); }
+[data-theme="dark"] .bm-sprout path { stroke: var(--turquoise); }
+.bm-sprout .bm-bud { fill: var(--yellow); stroke: none; transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform .5s var(--cx-ease, ease) 1.5s; }
+.bm-in .bm-line, .bm-in.bm-sprout path, .bm-in .bm-sprout path { stroke-dashoffset: 0; }
+.bm-in .bm-node, .bm-in.bm-sprout .bm-bud, .bm-in .bm-sprout .bm-bud { transform: scale(1); }
+
+/* ---------- 4. Cargador de marca (flechas que giran) ---------- */
+.bm-loader { display: inline-block; width: 34px; height: 34px; color: var(--turquoise); }
+.bm-loader svg { width: 100%; height: 100%; animation: bm-rot 1.4s linear infinite; }
+.bm-loader path { stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bm-mark .bm-disc, .bm-mark .bm-arrows, .bm-mark .bm-orbit, .bm-mark .bm-dot, .bm-loader svg { animation: none !important; }
+  .bm-divider .bm-line, .bm-sprout path { stroke-dashoffset: 0; transition: none; }
+  .bm-divider .bm-node, .bm-sprout .bm-bud { transform: scale(1); transition: none; }
+}
