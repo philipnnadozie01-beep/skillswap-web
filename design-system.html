@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Sistema de diseño — Skillswap</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%2328B8A5'/%3E%3Cpath fill='white' d='M7 7h7.5L13 5.5 14.2 4.3 17.9 8 14.2 11.7 13 10.5 14.5 9H7a2.2 2.2 0 000 4.4h1.5v1.6H7a3.8 3.8 0 010-7.6z'/%3E%3Cpath fill='white' d='M17 17H9.5L11 18.5 9.8 19.7 6.1 16 9.8 12.3 11 13.5 9.5 15H17a2.2 2.2 0 000-4.4h-1.5V9.4H17a3.8 3.8 0 010 7.6z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="brand.css">
+  <link rel="stylesheet" href="brand-legacy.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="brand-motion.css">
+  <style>
+    /* Solo para esta página de documentación */
+    .ds-sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: var(--s-4); }
+    .ds-sw div { border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--border); background: var(--surface-card); }
+    .ds-sw i { display: block; height: 72px; }
+    .ds-sw p { margin: 0; padding: var(--s-3); font-size: var(--fs-small); line-height: 1.4; color: var(--text-secondary); }
+    .ds-sw b { display: block; color: var(--text-primary); }
+    .ds-row { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
+    .ds-code { background: var(--surface-inverse-deep); color: var(--text-on-dark); border-radius: var(--r-md); padding: var(--s-4); overflow-x: auto; font: 400 .85rem/1.6 ui-monospace, Consolas, monospace; margin: 0; }
+    .ds-note { max-width: 70ch; }
+    .ds-hero { padding-block: var(--s-8); }
+    .ds-hero .ss-container { position: relative; z-index: 2; }
+    .ds-type > * { margin: 0 0 var(--s-3); }
+    .ds-rules li { margin-bottom: var(--s-2); color: var(--text-secondary); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <svg class="logo-icon" viewBox="0 0 24 24" width="30" height="30"><circle cx="12" cy="12" r="12"/><path d="M7 7h7.5L13 5.5 14.2 4.3 17.9 8 14.2 11.7 13 10.5 14.5 9H7a2.2 2.2 0 000 4.4h1.5v1.6H7a3.8 3.8 0 010-7.6z"/><path d="M17 17H9.5L11 18.5 9.8 19.7 6.1 16 9.8 12.3 11 13.5 9.5 15H17a2.2 2.2 0 000-4.4h-1.5V9.4H17a3.8 3.8 0 010 7.6z"/></svg>
+      <span>Skillswap</span>
+    </div>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="explorar.html">Explorar</a>
+      <a href="perfil.html">Mi perfil</a>
+      <a href="sobre-nosotros.html">Sobre nosotros</a>
+    </nav>
+    <div class="header-controls">
+      <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar tema">🌙</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="ss-section--inverse ss-on-dark ss-relative ds-hero">
+      <div class="ss-container">
+        <p class="ss-eyebrow">Sistema de diseño</p>
+        <h1 class="ss-display" style="margin:var(--s-3) 0">Una marca, un solo lenguaje.</h1>
+        <p class="ss-body ds-note">Todo lo que ves en Skillswap sale de los tokens de <code>brand.css</code> y de los componentes de <code>components.css</code>. Esta página es la referencia viva: si un componente se ve bien aquí, se verá bien en toda la web.</p>
+        <div class="ds-row" style="margin-top:var(--s-5)">
+          <a class="ss-btn ss-btn--primary" href="#colores">Ver los colores</a>
+          <a class="ss-btn ss-btn--ghost" href="#uso">Cómo usarlo</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="ss-section" id="colores">
+      <div class="ss-container">
+        <div class="ss-section__head"><div><p class="ss-eyebrow">A · Colores</p><h2 class="ss-h2">Paleta y roles</h2></div></div>
+        <h3 class="ss-h3" style="margin-bottom:var(--s-3)">Marca</h3>
+        <div class="ds-sw">
+          <div><i style="background:var(--navy)"></i><p><b>--navy · #153B50</b>Primario. Texto, cabecera, estructura. 10,8:1 sobre blanco roto.</p></div>
+          <div><i style="background:var(--turquoise)"></i><p><b>--turquoise · #28B8A5</b>Primario. Acciones y conexión. Con texto marino (4,8:1). Nunca como texto sobre claro.</p></div>
+          <div><i style="background:var(--yellow)"></i><p><b>--yellow · #F4B942</b>Secundario. Acentos, créditos, destacados. Con texto marino (6,7:1).</p></div>
+          <div><i style="background:var(--offwhite)"></i><p><b>--offwhite · #F4F5F0</b>Secundario. Fondo de página.</p></div>
+        </div>
+        <h3 class="ss-h3" style="margin:var(--s-5) 0 var(--s-3)">Roles (lo que usan los componentes)</h3>
+        <div class="ds-sw">
+          <div><i style="background:var(--text-primary)"></i><p><b>--text-primary</b>Títulos y texto principal.</p></div>
+          <div><i style="background:var(--text-secondary)"></i><p><b>--text-secondary</b>Párrafos. 6,8:1.</p></div>
+          <div><i style="background:var(--text-muted)"></i><p><b>--text-muted</b>Descripciones pequeñas. 4,5:1.</p></div>
+          <div><i style="background:var(--link)"></i><p><b>--link / --teal-ink</b>Turquesa oscuro, solo para texto sobre claro. 4,7:1.</p></div>
+          <div><i style="background:var(--surface-card);border-bottom:1px solid var(--border)"></i><p><b>--surface-card</b>Tarjetas y campos.</p></div>
+          <div><i style="background:var(--surface-sunken)"></i><p><b>--surface-sunken</b>Secciones suaves.</p></div>
+          <div><i style="background:var(--border-strong)"></i><p><b>--border / --border-strong</b>Bordes y separadores.</p></div>
+          <div><i style="background:var(--focus-ring)"></i><p><b>--focus-ring</b>Marino sobre claro; amarillo sobre oscuro.</p></div>
+        </div>
+        <h3 class="ss-h3" style="margin:var(--s-5) 0 var(--s-3)">Estados</h3>
+        <div class="ss-grid">
+          <div class="ss-alert ss-alert--success">Éxito: sesión confirmada.</div>
+          <div class="ss-alert ss-alert--warning">Aviso: faltan créditos.</div>
+          <div class="ss-alert ss-alert--error">Error: no se pudo guardar.</div>
+          <div class="ss-alert">Información: tienes un mensaje.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ss-section ss-section--tint">
+      <div class="ss-container ds-type">
+        <p class="ss-eyebrow">B · Tipografía</p>
+        <p class="ss-display">Display · Poppins 800</p>
+        <h1 class="ss-h1">Título de página · Poppins 700</h1>
+        <h2 class="ss-h2">Título de sección · Poppins 700</h2>
+        <h3 class="ss-h3">Título de bloque · Poppins 600</h3>
+        <p class="ss-body ds-note">Texto de cuerpo en Inter 400, a 16 px con interlineado 1,6. Pensado para leerse con comodidad en pantallas pequeñas y grandes.</p>
+        <p class="ss-small">Descripción pequeña · Inter 400, 14 px, color atenuado.</p>
+        <p class="ss-label">Etiqueta de botón y navegación · Inter 600, 15 px</p>
+        <p><a class="ss-link" href="#uso">Enlace de ejemplo</a></p>
+      </div>
+    </section>
+
+    <section class="ss-section">
+      <div class="ss-container">
+        <div class="ss-section__head"><div><p class="ss-eyebrow">C · Botones</p><h2 class="ss-h2">Acciones</h2></div></div>
+        <div class="ds-row">
+          <button class="ss-btn ss-btn--primary">Principal</button>
+          <button class="ss-btn ss-btn--secondary">Secundario</button>
+          <button class="ss-btn ss-btn--accent">Destacado</button>
+          <button class="ss-btn ss-btn--ghost">Fantasma</button>
+          <button class="ss-btn ss-btn--danger">Rechazar</button>
+          <button class="ss-btn ss-btn--primary" disabled>Desactivado</button>
+          <button class="ss-btn ss-btn--primary is-loading" aria-busy="true">Cargando</button>
+        </div>
+        <div class="ds-row" style="margin-top:var(--s-4)">
+          <button class="ss-btn ss-btn--primary ss-btn--sm">Pequeño</button>
+          <button class="ss-btn ss-btn--primary ss-btn--lg">Grande</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ss-section ss-section--tint">
+      <div class="ss-container">
+        <div class="ss-section__head"><div><p class="ss-eyebrow">C · Formularios y búsqueda</p><h2 class="ss-h2">Campos</h2></div></div>
+        <div class="ss-grid ss-grid--2">
+          <div class="ss-field"><label class="ss-field__label" for="d1">Nombre</label><input class="ss-input" id="d1" placeholder="Cómo quieres que te vean"><span class="ss-field__help">Lo verán las demás personas.</span></div>
+          <div class="ss-field"><label class="ss-field__label" for="d2">Email</label><input class="ss-input is-invalid" id="d2" value="correo-incorrecto"><span class="ss-field__error">Escribe un email válido.</span></div>
+          <div class="ss-field"><label class="ss-field__label" for="d3">Categoría</label><select class="ss-select" id="d3"><option>Idiomas</option><option>Música</option></select></div>
+          <div class="ss-field"><label class="ss-field__label" for="d4">Biografía</label><textarea class="ss-textarea" id="d4" placeholder="Cuéntanos qué sabes hacer"></textarea></div>
+        </div>
+        <form class="ss-search" role="search" style="max-width:560px;margin-top:var(--s-5)" onsubmit="return false">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input type="search" placeholder="Busca una habilidad…" aria-label="Buscar habilidad">
+          <button class="ss-btn ss-btn--primary ss-btn--sm" type="submit">Buscar</button>
+        </form>
+        <div class="ds-row" style="margin-top:var(--s-4)">
+          <button class="ss-chip is-on">Todas</button><button class="ss-chip">Con reseñas</button><button class="ss-chip">Cerca de mí</button>
+          <span class="ss-badge">Nuevo</span><span class="ss-badge ss-badge--yellow">10 créditos</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="ss-section">
+      <div class="ss-container">
+        <div class="ss-section__head"><div><p class="ss-eyebrow">C · Tarjetas</p><h2 class="ss-h2">Habilidades, categorías, perfiles e intercambios</h2></div></div>
+        <div class="ss-grid">
+          <a class="ss-card ss-skill" href="#"><div><div class="ss-skill__name">Guitarra</div><div class="ss-skill__meta">2 personas la ofrecen</div></div><span class="ss-skill__count">2</span></a>
+          <a class="ss-card ss-skill" href="#"><div><div class="ss-skill__name">Inglés</div><div class="ss-skill__meta">3 personas la ofrecen</div></div><span class="ss-skill__count">3</span></a>
+          <a class="ss-card ss-category" href="#"><div class="ss-category__icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div><div class="ss-h3">Música</div><div class="ss-small">12 habilidades</div></a>
+        </div>
+        <div class="ss-grid ss-grid--2" style="margin-top:var(--s-4)">
+          <article class="ss-card ss-profile">
+            <div class="ss-avatar" aria-hidden="true">AN</div>
+            <div><h3 class="ss-profile__name">Ana Núñez</h3><div class="ss-profile__rating"><span class="ss-stars" aria-hidden="true">★★★★★</span> 4,9 (12)</div></div>
+            <p class="ss-profile__bio">Enseño inglés conversacional y quiero aprender a tocar la guitarra.</p>
+            <div class="ss-profile__tags"><span class="ss-badge">Inglés</span><span class="ss-badge">Francés</span></div>
+          </article>
+          <article class="ss-card ss-exchange">
+            <div class="ss-exchange__people">
+              <div class="ss-exchange__who"><span class="ss-avatar" aria-hidden="true">AN</span>Ana<span class="ss-exchange__what">enseña inglés</span></div>
+              <span class="ss-exchange__swap" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M7 7h7.5L13 5.5 14.2 4.3 17.9 8 14.2 11.7 13 10.5 14.5 9H7a2.2 2.2 0 000 4.4h1.5v1.6H7a3.8 3.8 0 010-7.6z"/><path d="M17 17H9.5L11 18.5 9.8 19.7 6.1 16 9.8 12.3 11 13.5 9.5 15H17a2.2 2.2 0 000-4.4h-1.5V9.4H17a3.8 3.8 0 010 7.6z"/></svg></span>
+              <div class="ss-exchange__who"><span class="ss-avatar" aria-hidden="true">LP</span>Luis<span class="ss-exchange__what">enseña guitarra</span></div>
+            </div>
+            <div class="ss-exchange__foot"><span class="ss-status ss-status--pending">Pendiente de confirmar</span><div class="ds-row"><button class="ss-btn ss-btn--primary ss-btn--sm">Confirmar</button><button class="ss-btn ss-btn--ghost ss-btn--sm">Rechazar</button></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="ss-section ss-section--tint">
+      <div class="ss-container">
+        <div class="ss-section__head"><div><p class="ss-eyebrow">C · Panel, avisos y modal</p><h2 class="ss-h2">Secciones de panel</h2></div>
+          <div class="ds-row"><button class="ss-btn ss-btn--secondary ss-btn--sm" id="d-toast">Mostrar aviso</button><button class="ss-btn ss-btn--accent ss-btn--sm" data-ss-open="d-modal">Abrir ventana</button></div></div>
+        <div class="ss-grid">
+          <div class="ss-card ss-stat"><strong>20</strong><span>créditos disponibles</span></div>
+          <div class="ss-card ss-stat"><strong>3</strong><span>sesiones realizadas</span></div>
+          <div class="ss-card ss-stat"><strong>4,9</strong><span>valoración media</span></div>
+        </div>
+        <div style="margin-top:var(--s-4)"><div class="ss-skeleton" style="height:20px;width:60%;margin-bottom:10px"></div><div class="ss-skeleton" style="height:20px;width:40%"></div></div>
+      </div>
+    </section>
+
+    <section class="ss-section ss-section--inverse ss-on-dark ss-relative ss-pattern-arrows">
+      <div class="ss-container">
+        <p class="ss-eyebrow">D · Elementos de marca</p>
+        <h2 class="ss-h2" style="margin:var(--s-3) 0">Flechas, nodos y brotes</h2>
+        <p class="ss-body ds-note">Se usan con calma: como fondo suave (<code>.ss-pattern-network</code>, <code>.ss-pattern-arrows</code>), en separadores animados y en los cargadores. Nunca compiten con el contenido.</p>
+        <div class="ss-pattern-network" style="margin-top:var(--s-5);border-radius:var(--r-md);padding:var(--s-6);border:1px solid var(--border-on-dark)"><span class="ss-badge ss-badge--yellow">Red de personas y conocimiento</span></div>
+        <div class="ds-row" style="margin-top:var(--s-5)"><span id="d-sprout" data-bm-grow></span><span id="d-loader"></span></div>
+      </div>
+    </section>
+
+    <section class="ss-section" id="uso">
+      <div class="ss-container">
+        <p class="ss-eyebrow">F · Cómo usarlo</p>
+        <h2 class="ss-h2" style="margin:var(--s-3) 0 var(--s-5)">Reglas para cualquier componente nuevo</h2>
+        <ol class="ds-rules">
+          <li><b>Ningún color a mano.</b> Nunca escribas <code>#153B50</code> ni <code>rgba(…)</code> en un CSS. Usa un token: <code>var(--navy)</code>, o mejor un rol: <code>var(--text-primary)</code>.</li>
+          <li><b>Usa roles, no colores de marca, dentro de componentes.</b> <code>--surface-card</code>, <code>--border</code>, <code>--text-muted</code> cambian solos en modo oscuro; <code>--navy</code> no.</li>
+          <li><b>El turquesa no es color de texto sobre claro.</b> Para enlaces usa <code>--link</code>. En botones, turquesa con texto marino.</li>
+          <li><b>Primero busca un componente <code>.ss-</code>.</b> Si existe, úsalo. Si necesitas una variante, añádela como <code>.ss-nombre--variante</code> en <code>components.css</code>, no en el CSS de la página.</li>
+          <li><b>Espacios, radios y sombras con tokens:</b> <code>--s-4</code>, <code>--r-md</code>, <code>--shadow-soft</code>.</li>
+          <li><b>Movimiento sutil:</b> <code>transition: … var(--dur) var(--ease)</code>. Nada de animaciones que no expliquen algo.</li>
+          <li><b>Cambiar la marca = editar solo <code>brand.css</code>.</b></li>
+        </ol>
+        <pre class="ds-code" style="margin-top:var(--s-5)">&lt;a class="ss-card ss-skill" href="perfil-publico.html?uid=…"&gt;
+  &lt;div&gt;
+    &lt;div class="ss-skill__name"&gt;Guitarra&lt;/div&gt;
+    &lt;div class="ss-skill__meta"&gt;2 personas la ofrecen&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;span class="ss-skill__count"&gt;2&lt;/span&gt;
+&lt;/a&gt;
+
+/* CSS de un componente nuevo */
+.ss-miComponente {
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: var(--s-5);
+  transition: border-color var(--dur) var(--ease);
+}</pre>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="ss-modal" id="d-modal" aria-labelledby="d-modal-t">
+    <div class="ss-modal__box">
+      <h2 class="ss-h3" id="d-modal-t">¿Confirmar la sesión?</h2>
+      <p class="ss-body">Cuando las dos personas confirmen, los créditos se moverán automáticamente.</p>
+      <div class="ss-modal__actions"><button class="ss-btn ss-btn--ghost" data-ss-close>Cancelar</button><button class="ss-btn ss-btn--primary" data-ss-close>Confirmar</button></div>
+    </div>
+  </dialog>
+
+  <footer>
+    <div class="footer-columns"><div class="footer-col"><h3>Skillswap</h3><p>Aprende y enseña habilidades intercambiando conocimiento con otras personas.</p></div></div>
+    <p class="footer-copyright">&copy; 2026 Skillswap</p>
+  </footer>
+
+  <script src="translations.js"></script>
+  <script src="script.js"></script>
+  <script src="components.js" defer></script>
+  <script src="brand-motion.js" defer></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      document.getElementById('d-toast').addEventListener('click', function () { SkillswapUI.toast('Perfil guardado correctamente', 'success'); });
+      var s = document.getElementById('d-sprout'), l = document.getElementById('d-loader');
+      window.addEventListener('load', function () { if (window.SkillswapBrand) { s.innerHTML = SkillswapBrand.sprout(); l.innerHTML = SkillswapBrand.loader(); } });
+    });
+  </script>
+</body>
+</html>

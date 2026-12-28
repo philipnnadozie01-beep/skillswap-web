@@ -1,0 +1,104 @@
+/* ============================================================
+   SKILLSWAP · PUENTE CON LAS CLASES ANTIGUAS  (brand-legacy.css)
+   Re-viste las clases que ya existían (.mentor-button, .cx-auth-*, .ex-*…) con los tokens de marca.
+   Es TEMPORAL: cuando una página pase a usar los componentes .ss-*, se borran sus reglas de aquí.
+   Los colores NUNCA se escriben a mano: solo variables de brand.css.
+   ============================================================ */
+
+/* ---------- Efectos que se retiran (no encajan con una marca cálida y humana) ---------- */
+body::after { display: none !important; }                 /* grano de película */
+#cx-ring, #cx-dot { display: none !important; }            /* cursor propio */
+#cx-gl { display: none !important; }                       /* escena 3D fría */
+.cx-tilt::after { display: none; }
+
+/* ---------- Botones ---------- */
+.mentor-button, .auth-submit, .cx-auth-main .auth-submit {
+  background: var(--turquoise); color: var(--navy); border: 0; font-weight: 700;
+  box-shadow: none; filter: none;
+}
+.mentor-button:hover, .cx-auth-main .auth-submit:hover {
+  background: var(--turquoise-hover); color: var(--navy); filter: none;
+  box-shadow: 0 12px 26px -14px color-mix(in srgb, var(--turquoise) 90%, transparent);
+}
+.cx-auth-main .auth-submit::before { display: none; }
+.hero-button-dark { background: var(--navy); color: var(--offwhite); border: 1.5px solid var(--navy); }
+.hero-button-dark:hover { background: var(--navy-700); }
+.cx-home .hero-button-dark { background: var(--yellow); color: var(--navy); border-color: var(--yellow); }
+
+/* ---------- Portada (hero) ---------- */
+.cx-hero.cx-home { background: var(--navy); color: var(--offwhite); }
+.cx-hero.cx-home::before { display: none; }
+.cx-hero.cx-home h1, .cx-hero.cx-home p { text-shadow: none; }
+.cx-hero.cx-home p, .cx-hero.cx-home .hero-sub { color: color-mix(in srgb, var(--offwhite) 86%, transparent); }
+.cx-hero.cx-home a:not([class]) { color: var(--yellow); }
+.cx-marquee { background: var(--navy-900); }
+.cx-marquee span:nth-child(even) { color: var(--yellow); }
+.cx-marquee span:nth-child(4n+1) { -webkit-text-stroke: 1px color-mix(in srgb, var(--offwhite) 55%, transparent); }
+#cx-intro .cx-intro-word::after { color: var(--yellow); }
+#cx-progress, #cx-wipe::after { background: var(--yellow); }
+
+/* ---------- Tarjetas ---------- */
+.cx-tilt:hover { box-shadow: var(--shadow-soft), 0 0 0 1px var(--turquoise); }
+
+/* ---------- Formularios y enlaces (turquesa oscuro SOLO para texto) ---------- */
+.cx-auth-main .auth-link, .cx-auth-main .terms-check a, .ex-empty a { color: var(--teal-ink); }
+.cx-auth-main .auth-tab.active { color: var(--teal-ink); }
+.cx-auth-main input:focus { border-color: var(--turquoise); box-shadow: 0 0 0 4px color-mix(in srgb, var(--turquoise) 25%, transparent); }
+.pw-toggle:hover { color: var(--teal-ink); }
+.cx-auth-main .terms-check input { accent-color: var(--turquoise); }
+.cx-auth-main input.is-invalid { border-color: var(--danger); box-shadow: 0 0 0 4px color-mix(in srgb, var(--error-text) 14%, transparent); }
+.cx-auth-main input.is-valid { border-color: var(--ok); }
+.field-msg { color: var(--danger); }
+.cx-auth-main .auth-error { color: var(--danger); background: color-mix(in srgb, var(--error-text) 8%, transparent); border-color: color-mix(in srgb, var(--error-text) 35%, transparent); }
+.cx-auth-main .auth-error.ok { color: var(--ok); background: color-mix(in srgb, var(--success-text) 10%, transparent); border-color: color-mix(in srgb, var(--success-text) 40%, transparent); }
+.pw-meter[data-level="1"] i:nth-child(-n+1) { background: var(--danger); }
+.pw-meter[data-level="2"] i:nth-child(-n+2) { background: var(--yellow); }
+.pw-meter[data-level="3"] i:nth-child(-n+3) { background: var(--turquoise); }
+.pw-meter[data-level="4"] i { background: var(--ok); }
+
+/* ---------- Página de cuenta: panel lateral (plano, sin degradados) ---------- */
+.cx-auth-shell { box-shadow: var(--shadow-soft); }
+.cx-auth-aside { background: var(--navy); }
+.cx-auth-aside::before { display: none; }                  /* grano */
+.cx-auth-aside::after { display: none; }                   /* luz del cursor */
+.cx-auth-orb { display: none; }                            /* esfera con degradado */
+.cx-eyebrow { color: var(--turquoise); }
+.cx-line-2 > span { color: var(--yellow); }
+.cx-auth-lead { color: color-mix(in srgb, var(--offwhite) 82%, transparent); }
+.cx-coin { background: var(--yellow); box-shadow: 0 18px 30px -14px color-mix(in srgb, black 55%, transparent); }
+.cx-coin::before { border-color: color-mix(in srgb, var(--navy) 35%, transparent); }
+.cx-coin-n { color: var(--navy); text-shadow: none; }
+.cx-coin-t { color: var(--navy); }
+.cx-coin-ring { border-color: color-mix(in srgb, var(--turquoise) 70%, transparent); }
+.cx-coin-ring i { background: var(--turquoise); box-shadow: none; }
+.cx-steps li, .cx-steps li:last-child { border-color: color-mix(in srgb, var(--offwhite) 16%, transparent); }
+.cx-steps li::before { background: var(--yellow); }
+.cx-ico { color: var(--turquoise); border-color: color-mix(in srgb, var(--turquoise) 50%, transparent); }
+.cx-steps li:hover .cx-ico { background: var(--turquoise); color: var(--navy); border-color: var(--turquoise); }
+.cx-steps li:hover .cx-n { color: var(--yellow); }
+.cx-steps small { color: color-mix(in srgb, var(--offwhite) 74%, transparent); }
+
+/* ---------- Explorar (plano, con formas geométricas de marca) ---------- */
+.ex-hero { background: var(--navy); }
+.ex-kicker { color: var(--turquoise); }
+.ex-lead { color: color-mix(in srgb, var(--offwhite) 82%, transparent); }
+.ex-search { background: color-mix(in srgb, var(--offwhite) 10%, transparent); border-color: color-mix(in srgb, var(--offwhite) 28%, transparent); color: var(--turquoise); }
+.ex-search:focus-within { border-color: var(--yellow); box-shadow: 0 0 0 4px color-mix(in srgb, var(--yellow) 25%, transparent); background: color-mix(in srgb, var(--offwhite) 14%, transparent); }
+.ex-orb-a { background: var(--turquoise); box-shadow: none; opacity: .95; }
+.ex-orb-b { background: var(--yellow); box-shadow: none; }
+.ex-chip { border-color: var(--line); color: var(--text-main); }
+.ex-chip:hover { border-color: var(--turquoise); }
+.ex-chip.is-on { background: var(--navy); border-color: var(--navy); color: var(--offwhite); }
+[data-theme="dark"] .ex-chip.is-on { background: var(--turquoise); border-color: var(--turquoise); color: var(--navy); }
+.ex-skel { background: linear-gradient(100deg, color-mix(in srgb, var(--navy) 6%, transparent) 30%, color-mix(in srgb, var(--navy) 14%, transparent) 50%, color-mix(in srgb, var(--navy) 6%, transparent) 70%); background-size: 300% 100%; }
+.ex-empty { border-color: color-mix(in srgb, var(--turquoise) 50%, transparent); }
+.ex-body .card {
+  background: var(--bg-card); color: var(--text-main); border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft); font-weight: 600;
+}
+.ex-body .card:hover, .ex-body .card.selected { border-color: var(--turquoise); transform: translateY(-3px); }
+.ex-body .card.selected { box-shadow: 0 0 0 2px var(--turquoise); }
+.ex-body .card .card-count { background: var(--yellow); color: var(--navy); font-weight: 700; }
+.ex-body .card-suggest { background: transparent; border: 2px dashed var(--turquoise); color: var(--teal-ink); box-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) { .ex-orb, .cx-coin-wrap, .cx-coin-ring { animation: none !important; } }
